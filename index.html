@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orçamento — Marcenaria Art Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0d0d0d;
+    --black-2: #1a1a1a;
+    --black-3: #2a2a2a;
+    --gold: #c9a84c;
+    --gold-light: #e2c97e;
+    --gold-pale: #f5edda;
+    --white: #fafaf8;
+    --off-white: #f2f0eb;
+    --gray-1: #e8e6e0;
+    --gray-2: #c8c6c0;
+    --gray-3: #8a8880;
+    --gray-4: #5a5856;
+    --text-main: #1a1a1a;
+    --text-muted: #6a6866;
+    --danger: #b84040;
+    --danger-bg: #fdf0f0;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--off-white);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  /* ─── APP WRAPPER ─── */
+  .app {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  /* ─── ACTION BAR ─── */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-bottom: 1.25rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 4px;
+    border: 1.5px solid transparent;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+  .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border-color: var(--gray-2);
+  }
+  .btn-outline:hover { background: var(--gray-1); }
+
+  .btn-dark {
+    background: var(--black-2);
+    color: var(--white);
+    border-color: var(--black-2);
+  }
+  .btn-dark:hover { background: var(--black-3); }
+
+  .btn-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: #e8c8c8;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .btn-danger:hover { background: #f9e0e0; }
+
+  .btn-edit {
+    background: #f0f4ff;
+    color: #3355bb;
+    border-color: #c8d4f4;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .btn-edit:hover { background: #dde8ff; }
+
+  .btn-add {
+    background: var(--black);
+    color: var(--gold);
+    border-color: var(--black);
+    padding: 8px 20px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .btn-add:hover { background: var(--black-2); }
+
+  /* ─── DOCUMENT CARD ─── */
+  .doc {
+    background: var(--white);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
+  }
+
+  /* ─── HEADER ─── */
+  .doc-header {
+    background: var(--black);
+    padding: 1.75rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .logo-wrap {
+    width: 72px;
+    height: 72px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1.5px solid rgba(201,168,76,0.4);
+    flex-shrink: 0;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .logo-fallback {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: -1px;
+  }
+
+  .brand-info { color: var(--white); }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+  .brand-subtitle {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-top: 3px;
+    display: block;
+  }
+  .brand-contact {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+  .brand-contact .address-line::before {
+    content: '◈ ';
+    color: var(--gold);
+    font-size: 10px;
+  }
+  .brand-contact .phone-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brand-contact .phone-line::before {
+    content: '◈ ';
+    color: var(--gold);
+    font-size: 10px;
+  }
+  .wa-svg {
+    width: 15px;
+    height: 15px;
+    fill: #25D366;
+    flex-shrink: 0;
+  }
+
+  .header-right { text-align: right; }
+  .orcamento-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .orcamento-num {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .header-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 8px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── GOLD RULE ─── */
+  .gold-rule {
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, transparent 100%);
+  }
+
+  /* ─── BODY ─── */
+  .doc-body { padding: 1.75rem 2rem; }
+
+  /* ─── SECTION LABEL ─── */
+  .section-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-1);
+  }
+
+  /* ─── CLIENT SECTION ─── */
+  .client-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 540px) { .client-grid { grid-template-columns: 1fr; } }
+
+  .field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .field input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--gray-1);
+    border-radius: 3px;
+    background: var(--white);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .field input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+  .field input::placeholder { color: var(--gray-2); font-weight: 300; }
+
+  /* ─── ITEMS TABLE ─── */
+  .table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+
+  table.items {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+  }
+
+  table.items thead tr {
+    background: var(--black);
+  }
+  table.items th {
+    padding: 10px 10px;
+    text-align: left;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    white-space: nowrap;
+  }
+  table.items th:first-child { border-radius: 0; color: var(--gold); }
+  table.items th.right { text-align: right; }
+  table.items th.center { text-align: center; }
+
+  table.items tbody tr {
+    border-bottom: 1px solid var(--gray-1);
+    transition: background 0.1s;
+  }
+  table.items tbody tr:last-child { border-bottom: none; }
+  table.items tbody tr:hover { background: #fdfcf8; }
+  table.items tbody tr.editing-row { background: #fffdf4; }
+
+  table.items td {
+    padding: 8px 6px;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  table.items td.num {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+    width: 32px;
+  }
+  table.items td.valor-total {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    white-space: nowrap;
+  }
+  table.items td.acoes { text-align: center; width: 80px; white-space: nowrap; }
+
+  table.items td input,
+  table.items td select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--gray-1);
+    border-radius: 3px;
+    background: var(--white);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  table.items td input:focus,
+  table.items td select:focus {
+    border-color: var(--gold);
+    background: #fffdf6;
+  }
+  table.items td input::placeholder { color: var(--gray-2); }
+
+  .col-item { min-width: 160px; }
+  .col-und { width: 80px; }
+  .col-qtd { width: 65px; }
+  .col-unit { width: 110px; }
+  .col-total { width: 115px; }
+
+  /* Display mode for items */
+  .item-text {
+    font-size: 13px;
+    color: var(--text-main);
+    padding: 2px 0;
+  }
+  .item-text.mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .item-text.center { text-align: center; }
+  .item-text.right { text-align: right; }
+  .item-text.muted { color: var(--text-muted); }
+
+  /* ─── ADD ROW ─── */
+  .add-row {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 12px;
+    margin-bottom: 2rem;
+  }
+
+  /* ─── TOTALS + OBS ─── */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 600px) { .bottom-grid { grid-template-columns: 1fr; } }
+
+  .validade-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 5px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--gray-1);
+    background: var(--off-white);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .validade-tag::before {
+    content: '\23F3';
+    font-size: 11px;
+  }
+
+  .obs-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .obs-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-1);
+    border-radius: 3px;
+    background: var(--white);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 300;
+    min-height: 80px;
+    resize: vertical;
+    outline: none;
+    line-height: 1.6;
+  }
+  .obs-input:focus { border-color: var(--gold); }
+  .obs-input::placeholder { color: var(--gray-2); }
+
+  .totals-box { min-width: 240px; }
+  .desconto-global-row { align-items: stretch; }
+  .desconto-global-row input:focus { border-color: var(--gold) !important; }
+  .total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    gap: 24px;
+  }
+  .total-line span:last-child {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-main);
+  }
+  .total-line.grand {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1.5px solid var(--black);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+  .total-line.grand span:last-child {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--black);
+    letter-spacing: -0.5px;
+  }
+
+  /* ─── FOOTER ─── */
+  .doc-footer {
+    border-top: 1px solid var(--gray-1);
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-city {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+  .footer-city strong { color: var(--text-main); font-weight: 500; }
+
+  .signature-box { text-align: center; }
+  .signature-line {
+    width: 200px;
+    height: 1px;
+    background: var(--black);
+    margin: 0 auto 8px;
+  }
+  .signature-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-main);
+    letter-spacing: 0.02em;
+  }
+  .signature-sub {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm;
+    }
+
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: white !important;
+    }
+
+    .app {
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    .action-bar { display: none !important; }
+    .btn-add    { display: none !important; }
+    .add-row    { display: none !important; }
+    .acoes      { display: none !important; }
+    .modal-overlay { display: none !important; }
+    .toast      { display: none !important; }
+
+    .doc {
+      box-shadow: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      width: 100%;
+    }
+
+    .doc-header {
+      background: #0d0d0d !important;
+      color: white !important;
+      padding: 1.25rem 1.5rem !important;
+    }
+
+    .brand-name  { color: white !important; }
+    .brand-contact { color: rgba(255,255,255,0.65) !important; }
+    .orcamento-num { color: white !important; }
+    .header-date   { color: rgba(255,255,255,0.45) !important; }
+    .orcamento-label { color: #c9a84c !important; }
+    .brand-subtitle  { color: #c9a84c !important; }
+    .logo-wrap { border-color: rgba(201,168,76,0.4) !important; background: #111 !important; }
+    .address-line::before { color: #c9a84c !important; }
+    .phone-line::before   { color: #c9a84c !important; }
+
+    .gold-rule {
+      background: linear-gradient(90deg, #c9a84c 0%, #e2c97e 50%, transparent 100%) !important;
+      height: 2px !important;
+    }
+
+    .doc-body { padding: 1.25rem 1.5rem !important; }
+    .doc-footer { padding: 1rem 1.5rem !important; }
+
+    table.items { min-width: unset !important; width: 100% !important; }
+    .table-wrap { overflow: visible !important; }
+
+    table.items thead tr { background: #0d0d0d !important; }
+    table.items th { color: rgba(255,255,255,0.7) !important; }
+    table.items th:first-child { color: #c9a84c !important; }
+
+    .section-label { color: #c9a84c !important; }
+    .section-label::after { background: #e8e6e0 !important; }
+
+    .bottom-grid { grid-template-columns: 1fr 240px !important; }
+
+    .obs-input {
+      border: 1px solid #ccc !important;
+      min-height: 60px !important;
+      resize: none !important;
+    }
+    .field input { border: 1px solid #ccc !important; }
+
+    .validade-tag { border: 1px solid #e8e6e0 !important; background: #f2f0eb !important; }
+
+    .total-line.grand span:last-child { color: #0d0d0d !important; }
+    .total-line.grand { border-top: 1.5px solid #0d0d0d !important; }
+    .signature-line { background: #0d0d0d !important; }
+  }
+
+  /* ─── MODAL EDIT ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    transform: translateY(12px);
+    transition: transform 0.2s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+    color: var(--text-main);
+  }
+  .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .modal-grid .span-2 { grid-column: span 2; }
+  .modal-footer-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 1.25rem; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    border-left: 3px solid var(--gold);
+    z-index: 2000;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ACTION BAR -->
+  <div class="action-bar" id="action-bar">
+    <button class="btn btn-outline" onclick="novoOrcamento()">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8z"/><path d="M8 5v6M5 8h6"/></svg>
+      Novo Orçamento
+    </button>
+    <button class="btn btn-dark" onclick="enviarWhatsApp()">
+      <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar WhatsApp
+    </button>
+    <button class="btn btn-gold" onclick="salvarPDF()">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 10v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3M8 2v8M5 7l3 3 3-3"/></svg>
+      Salvar PDF
+    </button>
+  </div>
+
+  <!-- DOCUMENT -->
+  <div class="doc" id="doc-principal">
+
+    <!-- HEADER PRETO -->
+    <div class="doc-header">
+      <div class="header-left">
+        <div class="logo-wrap">
+          <img src="https://iili.io/BXclz2j.jpg" alt="Logo Marcenaria Art Designer"
+               onerror="this.parentElement.innerHTML='<span class=\'logo-fallback\'>M</span>'">
+        </div>
+        <div class="brand-info">
+          <div class="brand-name">Marcenaria Art Designer</div>
+          <span class="brand-subtitle">Móveis Planejados & Design</span>
+          <div class="brand-contact">
+            <div class="address-line">Rua Francisco José de Oliveira, 10</div>
+            <div class="phone-line">
+              (85) 99213-5330
+              <svg class="wa-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="header-right" style="display:none">
+        <div class="orcamento-num" id="num-orcamento" style="display:none">#0001</div>
+        <div class="header-date" id="header-date" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <!-- BODY -->
+    <div class="doc-body">
+
+      <!-- CLIENTE -->
+      <div class="section-label">Informações do Cliente</div>
+      <div class="client-grid">
+        <div class="field">
+          <label>Nome</label>
+          <input type="text" id="cliente-nome" placeholder="Nome completo do cliente">
+        </div>
+        <div class="field">
+          <label>Contato (WhatsApp)</label>
+          <input type="text" id="cliente-contato" placeholder="(00) 00000-0000" oninput="maskPhone(this)">
+        </div>
+      </div>
+
+      <!-- ITENS -->
+      <div class="section-label">Itens do Orçamento</div>
+      <div class="table-wrap">
+        <table class="items">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="col-item">Item / Descrição</th>
+              <th class="col-und center">Unidade</th>
+              <th class="col-qtd center">Qtd.</th>
+              <th class="col-unit right">Vlr. Unit.</th>
+              <th class="col-total right">Total</th>
+              <th class="acoes center no-print">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="itens-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="add-row">
+        <button class="btn btn-add" onclick="abrirModalNovo()">+ Adicionar Item</button>
+      </div>
+
+      <!-- OBS + TOTAIS -->
+      <div class="bottom-grid">
+        <div>
+          <div class="obs-label">Observações</div>
+          <textarea class="obs-input" id="obs" placeholder="Condições de pagamento, prazo de entrega, validade do orçamento..."></textarea>
+          <div class="validade-tag">Orçamento válido por 7 dias</div>
+        </div>
+        <div class="totals-box">
+          <div class="total-line"><span>Subtotal</span><span id="t-sub">R$ 0,00</span></div>
+          <div class="total-line desconto-global-row" style="flex-direction:column;align-items:stretch;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span>Desconto</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <input type="text" id="desconto-pct" placeholder="0,00"
+                  oninput="onDescontoPctInput(this)"
+                  onfocus="this.select()"
+                  style="width:72px;padding:4px 8px;border:1px solid var(--gray-1);border-radius:3px;background:var(--white);color:var(--text-main);font-family:var(--font-mono);font-size:13px;text-align:right;outline:none;">
+                <span style="font-size:13px;color:var(--text-muted);font-weight:500;">%</span>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;color:var(--text-muted);letter-spacing:0.04em;">Valor do desconto</span>
+              <span id="desconto-reais" style="font-family:var(--font-mono);font-size:12px;color:var(--danger);">− R$ 0,00</span>
+            </div>
+          </div>
+          <div class="total-line grand"><span>Total</span><span id="t-total">R$ 0,00</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="doc-footer">
+      <div class="footer-city" id="footer-cidade"></div>
+      <div class="signature-box">
+        <div class="signature-line"></div>
+        <div class="signature-name">Marcenaria Art Designer</div>
+        <div class="signature-sub">Responsável</div>
+      </div>
+    </div>
+
+  </div><!-- /doc -->
+</div><!-- /app -->
+
+<!-- MODAL ADICIONAR / EDITAR -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Novo Item</div>
+    <div class="modal-grid">
+      <div class="field span-2">
+        <label>Descrição do Item</label>
+        <input type="text" id="m-desc" placeholder="Ex: Armário embutido quarto">
+      </div>
+      <div class="field">
+        <label>Unidade</label>
+        <select id="m-und" style="width:100%;padding:9px 10px;border:1px solid #e8e6e0;border-radius:3px;font-family:'DM Sans',sans-serif;font-size:14px;background:#fafaf8;color:#1a1a1a;outline:none;">
+          <option value="Und">Und</option>
+          <option value="Peça">Peça</option>
+          <option value="Metro">Metro</option>
+          <option value="M²">M²</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Quantidade</label>
+        <input type="number" id="m-qtd" placeholder="0" min="0" step="0.01">
+      </div>
+      <div class="field">
+        <label>Valor Unitário</label>
+        <input type="text" id="m-unit" placeholder="R$ 0,00" oninput="maskMoney(this)" onfocus="this.select()">
+      </div>
+
+    </div>
+    <div class="modal-footer-btns">
+      <button class="btn btn-outline" onclick="fecharModal()">Cancelar</button>
+      <button class="btn btn-gold" onclick="salvarItem()">Salvar Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ─── STATE ─── */
+  let itens = [];
+  let orcNum = 1;
+  let editId = null;
+
+  /* ─── INIT ─── */
+  function init() {
+    orcNum = parseInt(sessionStorage.getItem('orc_num') || '1');
+    document.getElementById('num-orcamento').textContent = '#' + pad(orcNum, 4);
+    const hoje = dataHoje();
+    document.getElementById('header-date').textContent = hoje;
+    document.getElementById('footer-cidade').innerHTML = '<strong>Itapajé/CE</strong>, ' + hoje;
+    render();
+  }
+
+  /* ─── UTILS ─── */
+  function pad(n, w) { return String(n).padStart(w, '0'); }
+
+  function dataHoje() {
+    const d = new Date();
+    return `${pad(d.getDate(),2)}/${pad(d.getMonth()+1,2)}/${d.getFullYear()}`;
+  }
+
+  function toFloat(str) {
+    return parseFloat((str||'0').replace(/[R$\s.]/g,'').replace(',','.')) || 0;
+  }
+
+  function fmt(v) {
+    return 'R$ ' + v.toFixed(2)
+      .replace('.',',')
+      .replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  }
+
+  function maskMoney(el) {
+    let raw = el.value.replace(/\D/g,'');
+    if (!raw) { el.value = ''; return; }
+    let val = (parseInt(raw) / 100).toFixed(2);
+    el.value = 'R$ ' + val.replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  }
+
+  function maskPhone(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,11);
+    if (v.length > 6) v = '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);
+    else if (v.length > 2) v = '('+v.slice(0,2)+') '+v.slice(2);
+    else if (v.length) v = '('+v;
+    el.value = v;
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  /* ─── MODAL ─── */
+  function abrirModalNovo() {
+    editId = null;
+    document.getElementById('modal-title').textContent = 'Novo Item';
+    document.getElementById('m-desc').value = '';
+    document.getElementById('m-und').value = 'Und';
+    document.getElementById('m-qtd').value = '';
+    document.getElementById('m-unit').value = '';
+    document.getElementById('modal-overlay').classList.add('open');
+    setTimeout(() => document.getElementById('m-desc').focus(), 150);
+  }
+
+  function abrirModalEditar(id) {
+    const item = itens.find(i => i.id === id);
+    if (!item) return;
+    editId = id;
+    document.getElementById('modal-title').textContent = 'Editar Item';
+    document.getElementById('m-desc').value = item.descricao;
+    document.getElementById('m-und').value = item.unidade;
+    document.getElementById('m-qtd').value = item.quantidade;
+    document.getElementById('m-unit').value = item.vlrUnit || '';
+    document.getElementById('modal-overlay').classList.add('open');
+    setTimeout(() => document.getElementById('m-desc').focus(), 150);
+  }
+
+  function fecharModal(e) {
+    if (e && e.target !== document.getElementById('modal-overlay')) return;
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  function salvarItem() {
+    const desc = document.getElementById('m-desc').value.trim();
+    if (!desc) { document.getElementById('m-desc').focus(); return; }
+    const und  = document.getElementById('m-und').value;
+    const qtd  = document.getElementById('m-qtd').value;
+    const unit = document.getElementById('m-unit').value;
+    const disc = '';
+
+    if (editId !== null) {
+      const item = itens.find(i => i.id === editId);
+      if (item) { item.descricao = desc; item.unidade = und; item.quantidade = qtd; item.vlrUnit = unit; item.desconto = disc; }
+      toast('Item atualizado.');
+    } else {
+      itens.push({ id: Date.now(), descricao: desc, unidade: und, quantidade: qtd, vlrUnit: unit, desconto: disc });
+      toast('Item adicionado.');
+    }
+    document.getElementById('modal-overlay').classList.remove('open');
+    render();
+  }
+
+  /* ─── RENDER ─── */
+  function render() {
+    const tbody = document.getElementById('itens-tbody');
+    tbody.innerHTML = '';
+
+    if (itens.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:2rem 1rem;color:#8a8880;font-size:13px;font-style:italic;">Nenhum item adicionado. Clique em "Adicionar Item".</td></tr>`;
+    } else {
+      itens.forEach((item, idx) => {
+        const qtd   = parseFloat(item.quantidade) || 0;
+        const unit  = toFloat(item.vlrUnit);
+        const total = qtd * unit;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="num">${idx+1}</td>
+          <td><span class="item-text">${item.descricao}</span></td>
+          <td><span class="item-text center" style="text-align:center;display:block">${item.unidade}</span></td>
+          <td><span class="item-text mono center" style="text-align:center;display:block">${item.quantidade || '—'}</span></td>
+          <td><span class="item-text mono right" style="text-align:right;display:block">${item.vlrUnit || '—'}</span></td>
+          <td class="valor-total">${fmt(total)}</td>
+          <td class="acoes no-print">
+            <button class="btn btn-edit" onclick="abrirModalEditar(${item.id})" title="Editar">✎</button>
+            <button class="btn btn-danger" onclick="removerItem(${item.id})" title="Excluir">✕</button>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+    }
+    calcTotais();
+  }
+
+  function removerItem(id) {
+    if (!confirm('Remover este item?')) return;
+    itens = itens.filter(i => i.id !== id);
+    render();
+    toast('Item removido.');
+  }
+
+  function calcSubtotal() {
+    let sub = 0;
+    itens.forEach(item => {
+      const qtd = parseFloat(item.quantidade) || 0;
+      sub += qtd * toFloat(item.vlrUnit);
+    });
+    return sub;
+  }
+
+  function onDescontoPctInput(el) {
+    // permite apenas números e vírgula/ponto
+    let v = el.value.replace(/[^0-9.,]/g,'');
+    // limita a 100
+    if (parseFloat(v.replace(',','.')) > 100) v = '100';
+    el.value = v;
+    calcTotais();
+  }
+
+  function calcTotais() {
+    const sub  = calcSubtotal();
+    const pct  = parseFloat((document.getElementById('desconto-pct').value || '0').replace(',','.')) || 0;
+    const desc = sub * (pct / 100);
+    const total = Math.max(0, sub - desc);
+    document.getElementById('t-sub').textContent      = fmt(sub);
+    document.getElementById('desconto-reais').textContent = '− ' + fmt(desc);
+    document.getElementById('t-total').textContent    = fmt(total);
+  }
+
+  /* ─── NOVO ORÇAMENTO ─── */
+  function novoOrcamento() {
+    if (!confirm('Limpar tudo e iniciar um novo orçamento?')) return;
+    itens = [];
+    orcNum++;
+    sessionStorage.setItem('orc_num', orcNum);
+    document.getElementById('num-orcamento').textContent = '#' + pad(orcNum, 4);
+    const hoje = dataHoje();
+    document.getElementById('header-date').textContent = hoje;
+    document.getElementById('footer-cidade').innerHTML = '<strong>Itapajé/CE</strong>, ' + hoje;
+    document.getElementById('cliente-nome').value = '';
+    document.getElementById('cliente-contato').value = '';
+    document.getElementById('obs').value = '';
+    document.getElementById('desconto-pct').value = '';
+    document.getElementById('desconto-reais').textContent = '− R$ 0,00';
+    render();
+    toast('Novo orçamento iniciado.');
+  }
+
+  /* ─── WHATSAPP ─── */
+  function enviarWhatsApp() {
+    const raw = document.getElementById('cliente-contato').value.replace(/\D/g,'');
+    if (!raw || raw.length < 10) { alert('Informe o contato do cliente para enviar.'); return; }
+    const nome  = document.getElementById('cliente-nome').value || 'Cliente';
+    const num   = document.getElementById('num-orcamento').textContent;
+    const total = document.getElementById('t-total').textContent;
+    const msg   = encodeURIComponent(
+      `Olá, ${nome}!\n\nSegue o orçamento *${num}* da *Marcenaria Art Designer*.\n\n` +
+      `💰 *Total: ${total}*\n\n` +
+      `Qualquer dúvida estamos à disposição!\n\n` +
+      `_Marcenaria Art Designer — (85) 99213-5330_`
+    );
+    const numero = raw.length === 11 ? '55' + raw : raw;
+    window.open(`https://wa.me/${numero}?text=${msg}`, '_blank');
+  }
+
+  /* ─── PDF ─── */
+  function salvarPDF() {
+    const nome = document.getElementById('cliente-nome').value.trim();
+    const num  = document.getElementById('num-orcamento').textContent.replace('#','');
+    const nomeFormatado = nome ? nome.replace(/\s+/g,'_') : 'Cliente';
+    const tituloOriginal = document.title;
+    document.title = `Orcamento_${num}_${nomeFormatado}`;
+    window.print();
+    setTimeout(() => { document.title = tituloOriginal; }, 1000);
+  }
+
+    /* ─── KEYBOARD ─── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('modal-overlay').classList.remove('open');
+    if (e.key === 'Enter' && document.getElementById('modal-overlay').classList.contains('open')) {
+      salvarItem();
+    }
+  });
+
+  init();
+</script>
+</body>
+</html>
