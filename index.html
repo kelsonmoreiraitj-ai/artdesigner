@@ -527,15 +527,16 @@
   .footer-city strong { color: var(--text-main); font-weight: 500; }
 
   .signature-box { text-align: center; }
-  .signature-line {
-    width: 200px;
-    height: 1px;
-    background: var(--black);
-    margin: 0 auto 8px;
+  .signature-img {
+    display: block;
+    width: 160px;
+    height: auto;
+    margin: 0 auto 4px;
+    object-fit: contain;
   }
   .signature-name {
     font-family: var(--font-display);
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 500;
     color: var(--text-main);
     letter-spacing: 0.02em;
@@ -632,7 +633,7 @@
 
     .total-line.grand span:last-child { color: #0d0d0d !important; }
     .total-line.grand { border-top: 1.5px solid #0d0d0d !important; }
-    .signature-line { background: #0d0d0d !important; }
+    .signature-img { display: block !important; width: 160px !important; }
   }
 
   /* ─── MODAL EDIT ─── */
@@ -827,7 +828,7 @@
     <div class="doc-footer">
       <div class="footer-city" id="footer-cidade"></div>
       <div class="signature-box">
-        <div class="signature-line"></div>
+        <img class="signature-img" src="https://iili.io/BwW47zg.png" alt="Assinatura Marcenaria Art Designer">
         <div class="signature-name">Marcenaria Art Designer</div>
         <div class="signature-sub">Responsável</div>
       </div>
